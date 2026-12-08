@@ -13,7 +13,7 @@ diff --git a/Makefile.flags b/Makefile.flags
 index 65021de25ffb..b9d0abb0dce5 100644
 --- a/Makefile.flags
 +++ b/Makefile.flags
-@@ -181,6 +181,7 @@ ifeq ($(CONFIG_SELINUX),y)
+@@ -191,6 +191,7 @@ ifeq ($(CONFIG_SELINUX),y)
  SELINUX_PC_MODULES = libselinux libsepol
  $(eval $(call pkg_check_modules,SELINUX,$(SELINUX_PC_MODULES)))
  CPPFLAGS += $(SELINUX_CFLAGS)
@@ -42,7 +42,7 @@ diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
 index ea2446a89814..8b70f99e7633 100644
 --- a/scripts/kconfig/conf.c
 +++ b/scripts/kconfig/conf.c
-@@ -539,7 +539,7 @@ int main(int ac, char **av)
+@@ -503,7 +503,7 @@ int main(int ac, char **av)
  			break;
  		case 's':
  			input_mode = ask_silent;
@@ -91,3 +91,17 @@ index 3aedbbffef82..bf6014b92c5b 100644
 -include/applet_tables.h: include/NUM_APPLETS.h applets/applet_tables
 +include/applet_tables.h: include/NUM_APPLETS.h | applets/applet_tables
  	$(call cmd,gen_applet_tables)
+diff --git a/include/libbb.h b/include/libbb.h
+index 521657d52..eb5efc874 100644
+--- a/include/libbb.h
++++ b/include/libbb.h
+@@ -2221,8 +2221,8 @@ typedef struct procps_status_t {
+ 	unsigned sid;
+ 	unsigned uid;
+ 	unsigned gid;
+-#if ENABLE_FEATURE_PS_ADDITIONAL_COLUMNS
+ 	unsigned ruid;
++#if ENABLE_FEATURE_PS_ADDITIONAL_COLUMNS
+ 	unsigned rgid;
+ 	int niceness;
+ #endif
