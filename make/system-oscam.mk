@@ -53,7 +53,7 @@ endif
 
 #OSCAM_VER = $(OSCAM_FLAVOUR)
 #OSCAM_SOURCE = $(OSCAM_FLAVOUR_URL)
-OSCAM_CONFIG ?= 	--enable \
+OSCAM_CONFIG ?= --enable \
 		CARDREADER_INTERNAL \
 		CARDREADER_INTERNAL_SCI \
 		CARDREADER_PHOENIX \
@@ -117,7 +117,7 @@ $(D)/oscam.do_prepare:
 	cp -ra $(ARCHIVE)/$(OSCAM_FLAVOUR_DIR) $(SOURCE_DIR)/$(OSCAM_SOURCE_DIR); \
 	cp -ra $(SOURCE_DIR)/$(OSCAM_SOURCE_DIR) $(SOURCE_DIR)/$(OSCAM_SOURCE_DIR).org
 	set -e; cd $(SOURCE_DIR)/$(OSCAM_SOURCE_DIR); \
-		git checkout $(OSCAM_VER); \
+		git checkout -q $(OSCAM_VER); \
 		$(call apply_patches, $(OSCAM_PATCH)); \
 		 $(SHELL) ./config.sh --disable all \
 			$(OSCAM_CONFIG)
