@@ -45,9 +45,9 @@ ifeq ($(ST_LIBUSB), 1)
 	ST_USB = LIBUSB_LIB=$(TARGET_LIB_DIR)/libusb-1.0.a
 endif
 
-ifneq ($(BOXARCH), sh4)
-	STREAMRELAY = MODULE_STREAMRELAY
-endif
+#ifneq ($(BOXARCH), sh4)
+#	STREAMRELAY = MODULE_STREAMRELAY
+#endif
 
 # -----------------------------------------------------------------------------
 
