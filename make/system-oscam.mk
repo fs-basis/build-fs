@@ -5,7 +5,6 @@
 
 OSCAM_FLAVOUR ?= oscam-git
 
-
 ifeq ($(OSCAM_FLAVOUR), oscam-git)
 OSCAM_FLAVOUR_URL = https://git.streamboard.tv/common/oscam.git
 OSCAM_FLAVOUR_DIR = oscam.git
@@ -21,9 +20,11 @@ OSCAM_CLONE       = git clone
 endif
 
 ST_LIBCRYPTO ?= 0
-ST_LIBDVBCSA ?= 1
+ST_LIBDVBCSA ?= 0
 ST_LIBSSL ?= 0
 ST_LIBUSB ?= 0
+
+M_STREAMRELAY ?= 0
 
 ifeq ($(ST_LIBCRYPTO), 1)
 	ST_CRYPTO = LIBCRYPTO_LIB=$(TARGET_LIB_DIR)/libcrypto.a
@@ -31,6 +32,7 @@ endif
 ifneq ($(BOXARCH), sh4)
 ifeq ($(ST_LIBDVBCSA), 1)
 	ST_DVBCSA = USE_LIBDVBCSA=1 LIBDVBCSA_LIB=$(TARGET_LIB_DIR)/libdvbcsa.a
+	D_DVBCSA = $(D)/libdvbcsa
 endif
 endif
 ifeq ($(ST_LIBSSL), 1)
@@ -40,9 +42,10 @@ ifeq ($(ST_LIBUSB), 1)
 	ST_USB = LIBUSB_LIB=$(TARGET_LIB_DIR)/libusb-1.0.a
 endif
 
-#ifneq ($(BOXARCH), sh4)
-#	STREAMRELAY = MODULE_STREAMRELAY
-#endif
+ifeq ($(M_STREAMRELAY), 1)
+	STREAMRELAY = MODULE_STREAMRELAY
+	D_DVBCSA = $(D)/libdvbcsa
+endif
 
 # -----------------------------------------------------------------------------
 
@@ -128,11 +131,7 @@ $(D)/oscam.do_compile:
 		CC_OPTS=" -Os -pipe "
 	@touch $@
 
-ifneq ($(BOXARCH), sh4)
-$(D)/oscam: $(D)/bootstrap $(D)/openssl $(D)/libusb $(D)/libdvbcsa oscam.do_prepare oscam.do_compile
-else
-$(D)/oscam: $(D)/bootstrap $(D)/openssl $(D)/libusb oscam.do_prepare oscam.do_compile
-endif
+$(D)/oscam: $(D)/bootstrap $(D)/openssl $(D)/libusb $(D_DVBCSA) oscam.do_prepare oscam.do_compile
 	rm -rf $(TARGET_DIR)/../$(OSCAM_FLAVOUR)
 	mkdir $(TARGET_DIR)/../$(OSCAM_FLAVOUR)
 	cp -pR $(SOURCE_DIR)/$(OSCAM_SOURCE_DIR)/Distribution/* $(TARGET_DIR)/../$(OSCAM_FLAVOUR)/
